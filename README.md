@@ -1,36 +1,54 @@
-# TITANIC PASSENGER SURVIVAL ANALYSIS
-## KR Mangalam University (KRMU) | B.Tech CSE Core – First Year
-### Python Programming Capstone Project (Syllabus Units 2 & 4)
+# Titanic Passenger Survival Analysis: Demographic EDA
 
-- **Team Number:** T03
-- **Course:** B.Tech CSE Core – 1st Year
-- **Subject:** Python Programming
-- **Project Domain:** Transport / History
-- **Dataset:** Titanic (Seaborn Built-in Dataset)
+**Capstone Project — Programming for Problem Solving Using Python (CSE 101)**  
+**K.R. Mangalam University, Gurugram – 122001, India**  
+**School of Engineering and Technology | B.Tech CSE (Semester – I, First Year)**
+
+---
+
+## 👥 Team Details (Team ID: `T03`)
+
+| S. No. | Student Name | Roll Number |
+| :---: | :--- | :---: |
+| 1 | **Anmol Trivedi** | `2601010012` |
+| 2 | **Avnish** | `2601010004` |
+| 3 | **Tushar Raghav** | `2601010007` |
+| 4 | **Nitin Nehra** | `2601010034` |
+| 5 | **Avika Kohli** | `2601010030` |
+
+- **Faculty Supervisor:** Dr. Ravinder Beniwal, Assistant Professor, School of Engineering and Technology
+- **Academic Term:** November 2026 (First Year, Semester – I)
+- **Domain / Dataset:** Maritime History / Seaborn Titanic Passenger Manifest (`891` records × `15` attributes)
 - **Repository:** [https://github.com/DWUO/TITANIC-PASSENGER-SURVIVAL-ANALYSIS](https://github.com/DWUO/TITANIC-PASSENGER-SURVIVAL-ANALYSIS)
 
 ---
 
 ## 📌 Project Overview
-This project performs an exploratory data analysis (EDA) on the Titanic passenger dataset to examine demographic and socioeconomic factors influencing passenger survival. It fulfills all 10 mandatory college capstone project requirements set by KR Mangalam University.
+
+This project performs a structured, reproducible **Exploratory Data Analysis (EDA)** of the RMS Titanic passenger manifest (`891` passengers) using Python. It resolves missing dataset values through median and mode imputation, categorises passengers into demographic age bands, computes survival rates across gender, ticket class, and age cohorts, and exports five statistical visualisations.
+
+The project satisfies all Capstone requirements for **Programming for Problem Solving Using Python (CSE 101, Units 2 & 4)** without complex black-box machine learning abstractions, keeping the implementation modular, beginner-friendly, and transparent for academic evaluation.
 
 ---
 
-## 📂 Project Directory Structure
+## 📂 Repository Structure
 
-```
+```text
 TITANIC-PASSENGER-SURVIVAL-ANALYSIS/
-│
-├── README.md                                  # Repository documentation
+├── README.md                                  # Project documentation & quick-start guide
+├── PROJECT_REPORT.pdf                         # Official 40-page Capstone Project Report (PDF)
+├── PROJECT_REPORT.docx                        # Official Capstone Project Report (Word)
+├── .gitignore                                 # Ignored cache & environment files
 │
 └── titanic_survival_analysis/
-    ├── PROJECT_REPORT.docx                   # Official Project Report (14-Point Prescribed Index)
-    ├── PROJECT_REPORT.html                   # Printable PDF Project Report (with embedded charts)
-    ├── titanic_analysis.py                   # Clean Python implementation script
-    ├── titanic_survival_analysis.ipynb       # Interactive Jupyter Notebook
-    ├── titanic.csv                           # Local offline dataset backup
+    ├── titanic_analysis.py                    # Standalone modular Python EDA script
+    ├── titanic_survival_analysis.ipynb        # Interactive Jupyter Notebook with outputs
+    ├── titanic.csv                            # Offline fallback dataset (891 passenger rows)
+    ├── PROJECT_REPORT.pdf                     # Copy of official 40-page report (PDF)
+    ├── PROJECT_REPORT.docx                    # Copy of official report (Word)
+    ├── PROJECT_REPORT.html                    # Printable HTML report version
     │
-    └── charts/                               # 5 Publication-Grade Visualization Figures
+    └── charts/                                # 5 Generated Seaborn Visualization Plots
         ├── 01_overall_survival_countplot.png
         ├── 02_gender_survival_countplot.png
         ├── 03_pclass_survival_barchart.png
@@ -40,41 +58,72 @@ TITANIC-PASSENGER-SURVIVAL-ANALYSIS/
 
 ---
 
-## 🎯 Official College Requirements Checklist
+## 🛠️ Technologies & Libraries Used
 
-| Requirement | Implementation Method | Verified Analytical Result |
-|---|---|:---:|
-| 1. Handle missing Age values | Imputed with **Median** (robust to outliers) | 177 missing ages filled (Median = **28.0 yrs**) |
-| 2. Handle missing Embarked values | Imputed with **Mode** (most frequent category) | 2 missing ports filled (Mode = **'S'**) |
-| 3. Compare survival by Gender | `df.groupby('sex')['survived'].mean()` | **Female: 74.20%** vs **Male: 18.89%** |
-| 4. Compare survival by Class | `df.groupby('pclass')['survived'].mean()` | **1st: 62.96%** \| **2nd: 47.28%** \| **3rd: 24.24%** |
-| 5. Compare survival by Age Group | `df.groupby('age_group')['survived'].mean()` | **Child: 57.97%** vs **Senior: 26.92%** |
-| 6. Custom Age Band Function | `categorize_age(age)` applied via `.apply()` | Child (0–12), Teen (13–19), Adult (20–59), Senior (60+) |
-| 7. Count Plots | Seaborn `countplot()` | Graph 1 (Overall) & Graph 2 (Gender) |
-| 8. Bar Charts | Seaborn `barplot()` | Graph 3 (Ticket Class) & Graph 4 (Age Group) |
-| 9. Histogram | Seaborn `histplot(..., kde=True)` | Graph 5 (Age Distribution with KDE and Median) |
-| 10. Summary Profile | Empirical Cross-Tabulation | **1st-Class Females (96.81%)** and **Children** survived most |
+- **Python 3.12+** — Core programming language (modular functions, conditionals, exception handling)
+- **Pandas (`2.x`)** — DataFrame loading, `fillna()` cleaning, `.apply()` transforms, and `groupby()` aggregations
+- **NumPy (`1.26+`)** — Numerical operations and median computation
+- **Matplotlib (`3.8+`)** & **Seaborn (`0.13+`)** — Statistical plots (`countplot`, `barplot`, `histplot` with KDE)
+- **Jupyter Notebook** — Interactive cell-by-cell execution and inline charts
+- **Git & GitHub** — Version control and collaborative code management
 
 ---
 
-## 🚀 How to Run the Project
+## ⚙️ Setup & How to Run
 
-### Option 1: Run the Python Script
+### 1. Clone the Repository
 ```bash
-cd titanic_survival_analysis
+git clone https://github.com/DWUO/TITANIC-PASSENGER-SURVIVAL-ANALYSIS.git
+cd TITANIC-PASSENGER-SURVIVAL-ANALYSIS/titanic_survival_analysis
+```
+
+### 2. Install Dependencies
+```bash
+pip install pandas numpy matplotlib seaborn
+```
+
+### 3. Run the Python Script
+```bash
 python titanic_analysis.py
 ```
-*Outputs all statistical tables to the console and saves the 5 figures into `charts/`.*
+This loads the dataset (automatically falling back to local `titanic.csv` if offline), cleans missing fields, prints the demographic survival breakdown to the terminal, and saves all 5 charts into `charts/`.
 
-### Option 2: Run the Jupyter Notebook
-Open `titanic_survival_analysis/titanic_survival_analysis.ipynb` in VS Code or Jupyter Notebook, then click **Run All**.
+### 4. Run the Jupyter Notebook
+Open `titanic_survival_analysis/titanic_survival_analysis.ipynb` in **VS Code** or **JupyterLab**, select your Python kernel, and click **Run All**.
 
 ---
 
-## 📊 Summary of Key Findings
+## 🎯 Capstone Requirements & Verified Results
 
-1. **Gender Disparity:** Female passengers survived at nearly 4x the rate of males (**74.20% vs. 18.89%**), confirming the strict enforcement of the *"women and children first"* protocol.
-2. **Socio-Economic Gradient:** 1st-class passengers had a **62.96%** survival rate compared to only **24.24%** in 3rd class, reflecting upper-deck cabin locations and priority lifeboat access.
-3. **Age Priority:** Children had the highest age-group survival rate (**57.97%**), while seniors had the lowest (**26.92%**).
-4. **Highest Survival Demographic:** **1st-class females (96.81%)** and young children.
-5. **Lowest Survival Demographic:** **3rd-class males (13.54%)** and seniors.
+| Requirement | Implementation Approach | Empirical Result (`n = 891`) |
+| :--- | :--- | :--- |
+| **1. Handle missing `Age`** | `df['age'].fillna(median)` | **177** missing ages filled with median **28.0 years** |
+| **2. Handle missing `Embarked`** | `df['embarked'].fillna(mode)` | **2** missing ports filled with mode **`'S'`** (Southampton) |
+| **3. Survival by Gender** | `df.groupby('sex')['survived'].mean()` | **Female: 74.20%** (`233/314`) vs **Male: 18.89%** (`109/577`) |
+| **4. Survival by Ticket Class** | `df.groupby('pclass')['survived'].mean()` | **1st Class: 62.96%** \| **2nd: 47.28%** \| **3rd: 24.24%** |
+| **5. Survival by Age Group** | `df.groupby('age_group')['survived'].mean()` | **Child: 57.97%** \| **Teen: 41.05%** \| **Adult: 36.52%** \| **Senior: 26.92%** |
+| **6. Custom Age Binning** | `categorize_age(age)` with `.apply()` | Maps ages into `Child (0–12)`, `Teenager (13–19)`, `Adult (20–59)`, `Senior (60+)` |
+| **7. Count Plots** | `sns.countplot()` | Overall survival (`549` perished vs `342` survived) & gender split |
+| **8. Bar Charts** | `sns.barplot()` | Survival rates across Ticket Class & Age Group |
+| **9. Age Histogram** | `sns.histplot(..., kde=True)` | Passenger age distribution with dashed median (`28.0`) line |
+| **10. Overall & Cross-Cohort Conclusion** | Multi-factor aggregation | **1st-Class Females: 96.81%** survived vs **3rd-Class Males: 13.54%** |
+
+---
+
+## 📊 Visual Outputs
+
+All generated plots are stored inside [`titanic_survival_analysis/charts/`](titanic_survival_analysis/charts/):
+
+1. `01_overall_survival_countplot.png` — Overall survival count (`38.38%` survived, `61.62%` perished)
+2. `02_gender_survival_countplot.png` — Gender survival disparity (`~4:1` female survival advantage)
+3. `03_pclass_survival_barchart.png` — Socio-economic ticket class survival gradient
+4. `04_age_group_survival_barchart.png` — Survival comparison across all 4 age cohorts
+5. `05_passenger_age_histogram.png` — Passenger age distribution with KDE curve & median marker
+
+---
+
+## 📄 Project Report
+
+The complete 40-page Capstone Project Report conforming to K.R. Mangalam University formatting guidelines (including Cover Page, Declaration, Certificate, 14-Point Index, System Architecture, Code Listings, Implementation Screenshots, Test Cases, Results, and Bibliography) is included in both formats:
+- [`PROJECT_REPORT.pdf`](PROJECT_REPORT.pdf)
+- [`PROJECT_REPORT.docx`](PROJECT_REPORT.docx)
